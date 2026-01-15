@@ -2,8 +2,8 @@ import { formatDate, generateInvoiceNumber } from "./lib/helpers";
 
 export const defaultBillingData = {
     name: "LESEDING COMPUTER SYSTEMS (PTY) LIMITED",
-    clientEmail: "info@sultatech.com",
-    cc: "lesedideveloper@gmail.com",
+    clientEmail: "kmolema@gmail.com", // Change Here
+    cc: "lesedideveloper@gmail.com", // Change Here
     logo: "https://lesedingconsulting.co.za/images/lcs-logo.png", // Business Logo
     from: `2009 Bronkhorspruit Road
            Zwartkoppies, Pretoria
