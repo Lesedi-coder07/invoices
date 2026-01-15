@@ -1,10 +1,17 @@
 
+const formatDate = (date: Date): string => {
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
 const generateInvoiceNumber = () => {
     const date = new Date();
     const year = date.getFullYear();
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-    return `INV-${year}-${month}-${day}`;
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    return `INV-${year}${month}${day}`;
 }
 
 export const defaultBillingData = {
@@ -30,8 +37,8 @@ export const defaultBillingData = {
         ACCOUNT NUMBER: 63103834049
         BRANCH NAME: FNB Branch
         BRANCH CODE: 250655`,
-  date: new Date().toISOString(),
-  due_date: new Date().toISOString(),
+  date: formatDate(new Date()),
+  due_date: formatDate(new Date()),
   clientEmail: "lesedideveloper@gmail.com",
   cc: "lesedideveloper@gmail.com"
 }
