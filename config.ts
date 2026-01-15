@@ -1,7 +1,9 @@
 import { formatDate, generateInvoiceNumber } from "./lib/helpers";
 
 export const defaultBillingData = {
-    name: "LESEDING COMPUTER SYSTEMS (PTY) LIMITED", // Business Name
+    name: "LESEDING COMPUTER SYSTEMS (PTY) LIMITED",
+    clientEmail: "info@sultatech.com",
+    cc: "lesedideveloper@gmail.com",
     logo: "https://lesedingconsulting.co.za/images/lcs-logo.png", // Business Logo
     from: `2009 Bronkhorspruit Road
            Zwartkoppies, Pretoria
@@ -25,6 +27,5 @@ export const defaultBillingData = {
         BRANCH CODE: 250655`,
   date: formatDate(new Date()),
   due_date: formatDate(new Date()),
-  clientEmail: "lesedideveloper@gmail.com",
-  cc: "lesedideveloper@gmail.com"
+  
 }
