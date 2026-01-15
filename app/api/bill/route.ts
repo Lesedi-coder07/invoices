@@ -15,7 +15,16 @@ interface BillRequest {
   notes?: string;
 }
 
+// GET handler for cron jobs (most cron services use GET by default)
+export async function GET(request: NextRequest) {
+  return handleBilling(request);
+}
+
 export async function POST(request: NextRequest) {
+  return handleBilling(request);
+}
+
+async function handleBilling(request: NextRequest) {
   try {
     const body: BillRequest = await request.json().catch(() => ({}));
 
