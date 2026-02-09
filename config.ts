@@ -2,8 +2,8 @@ import { formatDate, generateInvoiceNumber } from "./lib/helpers";
 
 export const defaultBillingData = {
     name: "LESEDING COMPUTER SYSTEMS (PTY) LIMITED",
-    clientEmail: "kmolema@gmail.com", // Change Here
-    cc: "lesedideveloper@gmail.com", // Change Here
+    clientEmail: "kgaugelo.molema@partner.bmwgroup.com", // Change Here
+    cc: "kmolema@gmail.com", // Change Here
     logo: "https://lesedingconsulting.co.za/images/lcs-logo.png", // Business Logo
     from: `2009 Bronkhorspruit Road
            Zwartkoppies, Pretoria
@@ -18,7 +18,7 @@ export const defaultBillingData = {
           name: "Software Development",
           quantity: 1,
           unit_cost: 1000,
-          description: "Software Development",
+          description: "BMW-FG-9-ZA-85",
       }
   ],
   notes: `BANK NAME: First National Bank
