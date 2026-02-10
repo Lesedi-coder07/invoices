@@ -39,6 +39,7 @@ async function handleBilling(request: NextRequest) {
       due_date: defaultBillingData.due_date,
       items: body.items || defaultBillingData.items,
       notes: body.notes || defaultBillingData.notes,
+
     };
 
     const clientEmail = body.clientEmail || defaultBillingData.clientEmail;

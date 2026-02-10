@@ -12,6 +12,12 @@ export const defaultBillingData = {
            kgaugelo@lesedingconsulting.co.za`,
  
   currency: "zar",
+  to: `LESEDI PFS (Pty) Ltd
+Waterkloof Rand Corporate Park
+Buffelsdrift Street, Erusmusrand
+Pretoria, 0181
+27 (0) 861 222 810
+payroll4@lesedipfs.co.za`,
   invoiceNumber: generateInvoiceNumber(),
   items: [
       {

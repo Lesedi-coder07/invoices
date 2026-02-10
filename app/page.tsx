@@ -9,6 +9,6 @@ interface InvoiceItem {
 export default function Home() {
   
   return (
-    <InvoiceForm />
+   <>This is Invoice Pro</>
   );
 }
