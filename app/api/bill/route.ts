@@ -32,7 +32,7 @@ async function handleBilling(request: NextRequest) {
     const invoiceData = {
       logo: defaultBillingData.logo,
       from: defaultBillingData.from,
-      to: body.to || "",
+      to: body.to || defaultBillingData.to,
       currency: defaultBillingData.currency,
       number: defaultBillingData.invoiceNumber,
       date: defaultBillingData.date,

@@ -1,9 +1,10 @@
 import { formatDate, generateInvoiceNumber } from "./lib/helpers";
-
+// cl. kgaugelo.molema@partner.bmwgroup.com
+// cc kmolema@gmail.com
 export const defaultBillingData = {
     name: "LESEDING COMPUTER SYSTEMS (PTY) LIMITED",
-    clientEmail: "kgaugelo.molema@partner.bmwgroup.com", // Change Here
-    cc: "kmolema@gmail.com", // Change Here
+    clientEmail: "", // Change Here
+    cc: "", // Change Here
     logo: "https://lesedingconsulting.co.za/images/lcs-logo.png", // Business Logo
     from: `2009 Bronkhorspruit Road
            Zwartkoppies, Pretoria
