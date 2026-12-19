@@ -1,7 +1,5 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 interface SendInvoiceEmailOptions {
   to: string;
   subject: string;
@@ -24,6 +22,8 @@ export async function sendInvoiceEmail({
   fromName = "Leseding Invoicing",
   message = "Please find your invoice attached.",
 }: SendInvoiceEmailOptions) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+
   // Convert ArrayBuffer to Buffer if needed
   const buffer = pdfBuffer instanceof Buffer 
     ? pdfBuffer 

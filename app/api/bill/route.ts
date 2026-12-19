@@ -1,19 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { defaultBillingData } from "@/config";
+import { BillingConfigError, getBillingData, type BillingOverrides } from "@/config";
 import { sendInvoiceEmail } from "./mail";
-
-interface BillRequest {
-  to?: string;           // Client details (override default)
-  clientEmail?: string;  // Email to send invoice to
-  cc?: string;           // CC email
-  items?: Array<{
-    name: string;
-    quantity: number;
-    unit_cost: number;
-    description?: string;
-  }>;
-  notes?: string;
-}
 
 // GET handler for cron jobs (most cron services use GET by default)
 export async function GET(request: NextRequest) {
@@ -25,26 +12,12 @@ export async function POST(request: NextRequest) {
 }
 
 async function handleBilling(request: NextRequest) {
+  const cronSecret = process.env.CRON_SECRET;
+  if (!cronSecret || request.headers.get("authorization") !== `Bearer ${cronSecret}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
   try {
-    const body: BillRequest = await request.json().catch(() => ({}));
-
-    // Merge with defaults
-    const invoiceData = {
-      logo: defaultBillingData.logo,
-      from: defaultBillingData.from,
-      to: body.to || defaultBillingData.to,
-      currency: defaultBillingData.currency,
-      number: defaultBillingData.invoiceNumber,
-      date: defaultBillingData.date,
-      due_date: defaultBillingData.due_date,
-      items: body.items || defaultBillingData.items,
-      notes: body.notes || defaultBillingData.notes,
-
-    };
-
-    const clientEmail = body.clientEmail || defaultBillingData.clientEmail;
-    const ccEmail = body.cc || defaultBillingData.cc;
-
     // Step 1: Generate the invoice PDF
     const apiKey = process.env.INVOICE_GENERATOR_API_KEY;
     if (!apiKey) {
@@ -53,6 +26,9 @@ async function handleBilling(request: NextRequest) {
         { status: 500 }
       );
     }
+
+    const body: BillingOverrides = (await request.json().catch(() => null)) ?? {};
+    const { invoice: invoiceData, clientEmail, cc: ccEmail } = getBillingData(body);
 
     const invoiceResponse = await fetch("https://invoice-generator.com", {
       method: "POST",
@@ -64,10 +40,9 @@ async function handleBilling(request: NextRequest) {
     });
 
     if (!invoiceResponse.ok) {
-      const errorText = await invoiceResponse.text();
-      console.error("Invoice generation failed:", errorText);
+      console.error("Invoice generation failed:", invoiceResponse.status);
       return NextResponse.json(
-        { error: "Failed to generate invoice", details: errorText },
+        { error: "Failed to generate invoice" },
         { status: invoiceResponse.status }
       );
     }
@@ -102,9 +77,13 @@ async function handleBilling(request: NextRequest) {
       emailId: emailResult?.id,
     });
   } catch (error) {
-    console.error("Bill generation error:", error);
+    if (error instanceof BillingConfigError) {
+      console.error("Billing configuration error:", error.message);
+      return NextResponse.json({ error: "Billing is not configured" }, { status: 500 });
+    }
+    console.error("Bill generation failed");
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Internal server error" },
+      { error: "Internal server error" },
       { status: 500 }
     );
   }
